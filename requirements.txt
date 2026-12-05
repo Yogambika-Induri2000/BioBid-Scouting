@@ -1,0 +1,48 @@
+# ==========================================
+# 1. Data Ingestion, Storage & Entity Linking
+# ==========================================
+SoccerNet>=0.2.0
+huggingface_hub>=0.24.0
+duckdb>=1.1.0
+pandas>=2.2.0
+polars>=1.0.0
+pyarrow>=17.0.0
+rapidfuzz>=3.9.0
+
+# ==========================================
+# 2. Computer Vision, Tracking & Pose Estimation
+# ==========================================
+opencv-python-headless>=4.10.0
+ffmpeg-python>=0.2.0
+ultralytics>=8.3.0
+supervision>=0.24.0
+mediapipe>=0.10.14
+scipy>=1.13.0
+numpy>=1.26.4,<2.0.0
+
+# ==========================================
+# 3. Deep Learning (ST-GCN) & Explainability
+# ==========================================
+torch>=2.3.0
+torchvision>=0.18.0
+captum>=0.7.0
+
+# ==========================================
+# 4. Tabular Valuation & Hurdle Modeling
+# ==========================================
+scikit-learn>=1.5.0
+lightgbm>=4.5.0
+xgboost>=2.1.0
+shap>=0.46.0
+
+# ==========================================
+# 5. Visualization, Notebooks & Demo UI
+# ==========================================
+matplotlib>=3.9.0
+seaborn>=0.13.2
+tqdm>=4.66.0
+jupyterlab>=4.2.0
+ipywidgets>=8.1.0
+fastapi>=0.115.0
+uvicorn>=0.30.0
+streamlit>=1.38.0

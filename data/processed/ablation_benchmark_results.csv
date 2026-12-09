@@ -1,0 +1,3 @@
+Configuration,Eval_Pool_N,Log_RMSE,Log_MAE,R2_Score,RMSE_Delta_vs_Baseline_%
+1. Stats-Only Baseline (Demographics + Position),42,0.9442,0.7843,0.0206,0.0
+2. + BioBid 2D/3D Biomechanical Pillars (Compact Ridge),42,1.0666,0.9021,-0.2496,12.96

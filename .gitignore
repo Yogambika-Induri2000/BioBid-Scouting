@@ -1,4 +1,5 @@
 .env
+/data/processed/
 /data/raw_soccernet/
 /data/raw_athletepose3d/
 /data/transfermarkt/transfermarkt-datasets.duckdb

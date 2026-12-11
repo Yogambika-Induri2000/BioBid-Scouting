@@ -74,22 +74,69 @@ with right_col:
     p2d = sn_2d[best_clip_idx, frame_idx, COCO_SHARED_IDX, :]
     p3d = sn_3d[best_clip_idx, frame_idx, :, :]
 
-    fig = plt.figure(figsize=(8, 3.8))
+    # Center both views on the pelvis so the visualization emphasizes posture,
+    # not each model's coordinate origin.
+    p2d_centered = p2d - p2d[[6, 7]].mean(axis=0)
+    p3d_display = np.column_stack((p3d[:, 0], p3d[:, 2], -p3d[:, 1]))
+    p3d_centered = p3d_display - p3d_display[[6, 7]].mean(axis=0)
+
+    fig = plt.figure(figsize=(9, 4.8))
     ax1 = fig.add_subplot(1, 2, 1)
     for u, v in LIMB_EDGES:
-        ax1.plot([p2d[u, 0], p2d[v, 0]], [-p2d[u, 1], -p2d[v, 1]], color="#1f77b4", lw=2.2)
-    ax1.scatter(p2d[:, 0], -p2d[:, 1], color="#d62728", s=35)
-    ax1.set_title("2D Broadcast Skeleton (YOLO26m)", fontsize=9.5)
-    ax1.set_aspect("equal")
-    ax1.grid(True, alpha=0.3)
+        ax1.plot(
+            [p2d_centered[u, 0], p2d_centered[v, 0]],
+            [-p2d_centered[u, 1], -p2d_centered[v, 1]],
+            color="#2878b5",
+            lw=2.8,
+            solid_capstyle="round",
+        )
+    ax1.scatter(
+        p2d_centered[:, 0], -p2d_centered[:, 1],
+        color="#f28e2b", edgecolors="white", linewidths=0.8, s=52, zorder=3,
+    )
+    ax1.set_title("2D Broadcast Pose", fontsize=11)
+    radius_2d = max(float(np.max(np.abs(p2d_centered))) * 1.15, 0.5)
+    ax1.set_xlim(-radius_2d, radius_2d)
+    ax1.set_ylim(-radius_2d, radius_2d)
+    ax1.set_aspect("equal", adjustable="box")
+    ax1.set_xlabel("Image horizontal")
+    ax1.set_ylabel("Image vertical")
+    ax1.grid(True, alpha=0.2)
 
     ax2 = fig.add_subplot(1, 2, 2, projection="3d")
     for u, v in LIMB_EDGES:
-        ax2.plot([p3d[u, 0], p3d[v, 0]], [p3d[u, 2], p3d[v, 2]], [-p3d[u, 1], -p3d[v, 1]], color="#2ca02c", lw=2.2)
-    ax2.scatter(p3d[:, 0], p3d[:, 2], -p3d[:, 1], color="#ff7f0e", s=35)
-    ax2.set_title("Lifted 3D Skeleton (AthletePose3D)", fontsize=9.5)
+        ax2.plot(
+            [p3d_centered[u, 0], p3d_centered[v, 0]],
+            [p3d_centered[u, 1], p3d_centered[v, 1]],
+            [p3d_centered[u, 2], p3d_centered[v, 2]],
+            color="#2878b5",
+            lw=2.8,
+            solid_capstyle="round",
+        )
+    ax2.scatter(
+        p3d_centered[:, 0], p3d_centered[:, 1], p3d_centered[:, 2],
+        color="#f28e2b", edgecolors="white", linewidths=0.8, s=52, depthshade=True,
+    )
+    ax2.set_title("Lifted 3D Pose (pelvis-centered)", fontsize=11)
+    radius_3d = max(float(np.max(np.abs(p3d_centered))) * 1.15, 0.5)
+    ax2.set_xlim(-radius_3d, radius_3d)
+    ax2.set_ylim(-radius_3d, radius_3d)
+    ax2.set_zlim(-radius_3d, radius_3d)
+    ax2.set_box_aspect((1, 1, 1))
+    ax2.set_proj_type("ortho")
+    ax2.view_init(elev=15, azim=-65)
+    ax2.set_xlabel("X")
+    ax2.set_ylabel("Depth")
+    ax2.set_zlabel("Up / down")
+    ax2.grid(True, alpha=0.2)
     plt.tight_layout()
-    st.pyplot(fig)
+    st.pyplot(fig, use_container_width=True)
+    plt.close(fig)
+    st.caption(
+        "Both poses are centered on the hips and the 3D axes use equal scale. "
+        "Lifted depth is an estimate; a single broadcast view cannot recover "
+        "occluded body parts reliably."
+    )
 
 st.divider()
 

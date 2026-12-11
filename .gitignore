@@ -1,5 +1,24 @@
-.env
-/data/processed/
-/data/raw_soccernet/
-/data/raw_athletepose3d/
-/data/transfermarkt/transfermarkt-datasets.duckdb
+# Raw & trimmed broadcast videos (Strict SoccerNet NDA compliance)
+*.mkv
+*.mp4
+*.avi
+*.mov
+data/raw_*/
+data/processed/clips/
+
+# Large intermediate training datasets & raw archives
+*.pkl
+*.zip
+*.tar.gz
+data/processed/ap3d_*.npz
+data/processed/*_full.npz
+
+data/processed/action_clips/
+*.mp4
+*.mkv
+
+# Python & macOS caches
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+*.duckdb
